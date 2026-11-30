@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Forms באנגולר - הסבר קצר</title>
+<style>
+:root { --green:#6b9080; --mint:#eaf4f4; --ink:#222; --line:#dfe6e3; }
+* { box-sizing: border-box; }
+body { font-family: Rubik, Heebo, Arial, sans-serif; background:#f6f6f4; color:var(--ink); margin:0; line-height:1.65; }
+main { max-width: 900px; margin: 0 auto; padding: 32px 20px 80px; }
+h1 { font-size: 30px; margin: 0 0 8px; color: var(--green); }
+h2 { font-size: 21px; margin: 34px 0 10px; padding-top: 6px; }
+p { margin: 8px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0 0; }
+a { color: #3f6b5a; }
+code { background:#eef1ef; padding: 1px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 0.92em; direction:ltr; unicode-bidi: embed; }
+pre { background:#1f2a27; color:#e8f1ee; padding: 14px 16px; border-radius: 10px; overflow:auto; direction:ltr; text-align:left; line-height:1.5; }
+pre code { background:none; color:inherit; padding:0; font-size: 14px; }
+table { border-collapse: collapse; width:100%; margin: 14px 0; background:#fff; border-radius:10px; overflow:hidden; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 12px; text-align: right; vertical-align: top; }
+th { background: var(--mint); font-weight: 700; }
+ul.plain, ol { padding-right: 22px; }
+ul.tasks { list-style: none; padding: 0; margin: 14px 0; }
+li.task { background:#fff; border:1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+li.task .head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+li.task input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--green); cursor: pointer; flex: none; }
+.id { font-weight: 700; color: #fff; background: var(--green); border-radius: 6px; padding: 1px 9px; font-size: 13px; direction:ltr; }
+.tag { border-radius: 999px; padding: 1px 10px; font-size: 13px; font-weight: 600; }
+.tag-server { background:#fde7d9; color:#9a4a12; }
+.tag-client { background:#e0ecfb; color:#1d4f91; }
+.tag-team { background:#f1e6fb; color:#6b2f9e; }
+.ttl { font-weight: 700; font-size: 17px; }
+ul.details { list-style:none; padding: 8px 30px 0 0; margin: 0; }
+ul.details li { margin: 3px 0; }
+ul.details b { color:#3f6b5a; }
+li.task.done { background: #f0f3f1; opacity: .75; }
+li.task.done .ttl { text-decoration: line-through; }
+#progress { margin: 12px 0 4px; font-weight: 600; }
+#bar { height: 10px; border-radius: 6px; background: #dfe6e3; overflow: hidden; }
+#bar span { display:block; height:100%; width:0; background: var(--green); transition: width .25s; }
+@media print { body { background:#fff; } li.task { box-shadow:none; break-inside: avoid; } #bar { display:none; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Signal Forms באנגולר - הסבר קצר</h1>
+<p>Signal Forms הוא הדרך החדשה של אנגולר לבנות טפסים: הנתונים הם אובייקט רגיל בתוך signal, והכללים (חובה, הסתרה) כתובים בקוד במקום אחד. ההסבר מבוסס על ההדגמה email-signal-demo, ונבדק באנגולר 22.3.</p>
+<h2>מה זה, ואיך זה שונה ממה שכבר הכירו</h2>
+<p>באנגולר יש עכשיו שלוש דרכים לבנות טופס. שתיים מהן כבר מכירות: Template-driven (עם ngModel) ו-Reactive (עם FormGroup ו-FormControl). השלישית, Signal Forms, קיימת באנגולר 22.</p>
+<p>הרעיון במשפט אחד: <b>הנתונים הם אובייקט רגיל בתוך signal, והפונקציה form עוטפת אותו בטופס.</b> אין FormGroup ואין FormControl, והכללים של "מה חובה" ו"מה מוסתר" נכתבים במקום אחד בקוד.</p>
+<h2>שלושת החלקים</h2>
+<p>כדי לבנות טופס צריך שלושה דברים, ובסדר הזה:</p>
+<ol>
+<li><b>המודל</b>, signal עם האובייקט. כאן יושבים כל הערכים של הטופס.</li>
+<li><b>הטופס</b>, <code>form(...)</code>. הוא עוטף את המודל, ובתוכו כותבים את הכללים: מה חובה ומה מוצג.</li>
+<li><b>החיבור ב-HTML</b>, <code>[formField]</code>. הוא מחבר כל תיבה לשדה המתאים.</li>
+</ol>
+<table><thead><tr><th>חלק</th><th>איך כותבים</th><th>מה הוא עושה</th></tr></thead><tbody><tr><td>מודל</td><td><code>email = signal({ title: &#x27;&#x27;, text: &#x27;&#x27; })</code></td><td>מחזיק את הערכים</td></tr><tr><td>טופס</td><td><code>emailForm = form(this.email, (p) =&gt; { ... })</code></td><td>יוצר שדה לכל ערך, ומגדיר את הכללים</td></tr><tr><td>חיבור</td><td><code>&lt;input [formField]=&quot;emailForm.title&quot; /&gt;</code></td><td>מחבר את התיבה לערך <code>title</code></td></tr></tbody></table>
+<p>הייבוא הנדרש, והוא הסימן שמדובר ב-Signal Forms:</p>
+<pre><code>import { form, FormField, required, hidden } from &#x27;@angular/forms/signals&#x27;;</code></pre>
+<p>ב-<code>imports</code> של הקומפוננטה מוסיפים את <code>FormField</code>. אין צורך ב-<code>FormsModule</code>.</p>
+<h2>דוגמה קצרה שאפשר להעתיק</h2>
+<p>טופס עם שלושה שדות: כותרת חובה, כפתור שחובה רק בעיצוב שאינו "פשוט", ושדה שמוסתר בעיצוב הפשוט.</p>
+<pre><code>import { Component, signal } from &#x27;@angular/core&#x27;;
+import { form, FormField, required, hidden } from &#x27;@angular/forms/signals&#x27;;
+
+@Component({
+  selector: &#x27;app-root&#x27;,
+  imports: [FormField],
+  templateUrl: &#x27;./app.html&#x27;,
+})
+export class App {
+  // איזה עיצוב נבחר
+  selected = signal(&#x27;simple&#x27;);
+
+  // הערכים של הטופס
+  email = signal({ title: &#x27;&#x27;, buttonText: &#x27;&#x27;, bottomText: &#x27;&#x27; });
+
+  // הטופס והכללים שלו
+  emailForm = form(this.email, (p) =&gt; {
+    required(p.title, { message: &#x27;שדה חובה&#x27; });
+    required(p.buttonText, { message: &#x27;שדה חובה&#x27;, when: () =&gt; this.selected() !== &#x27;simple&#x27; });
+    hidden(p.bottomText, { when: () =&gt; this.selected() === &#x27;simple&#x27; });
+  });
+}</code></pre>
+<pre><code>&lt;button (click)=&quot;selected.set(&#x27;simple&#x27;)&quot;&gt;פשוט&lt;/button&gt;
+&lt;button (click)=&quot;selected.set(&#x27;full&#x27;)&quot;&gt;מלא&lt;/button&gt;
+
+&lt;input [formField]=&quot;emailForm.title&quot; /&gt;
+@if (emailForm.title().invalid()) {
+  &lt;small&gt;שדה חובה&lt;/small&gt;
+}
+
+&lt;input [formField]=&quot;emailForm.buttonText&quot; /&gt;
+
+@if (!emailForm.bottomText().hidden()) {
+  &lt;input [formField]=&quot;emailForm.bottomText&quot; /&gt;
+}
+
+&lt;p&gt;מה שהקלדנו בכותרת: {{ email().title }}&lt;/p&gt;</code></pre>
+<p>הדוגמה המלאה, עם שבעה שדות ושלושה עיצובי מייל, נמצאת בתיקייה <code>email-signal-demo</code>.</p>
+<h2>מצב השדה</h2>
+<p>כל שדה בטופס הוא פונקציה. קוראים לה עם סוגריים, ומקבלים את מצב השדה כמו signal:</p>
+<table><thead><tr><th>כתיבה</th><th>מה היא מחזירה</th></tr></thead><tbody><tr><td><code>emailForm.title()</code></td><td>המצב של השדה title</td></tr><tr><td><code>emailForm.title().invalid()</code></td><td>true אם השדה לא תקין, למשל חובה וריק</td></tr><tr><td><code>emailForm.title().required()</code></td><td>true אם השדה חובה עכשיו, אפשר להציג בו כוכבית</td></tr><tr><td><code>emailForm.bigText().hidden()</code></td><td>true אם השדה מוסתר עכשיו</td></tr><tr><td><code>email().title</code></td><td>הערך שהוקלד בשדה</td></tr></tbody></table>
+<p>הכללים בתוך <code>form</code> יכולים להשתנות לפי משתנה אחר, למשל העיצוב שנבחר, באמצעות <code>when</code>:</p>
+<pre><code>hidden(p.bigText, { when: () =&gt; this.selected() !== &#x27;dark&#x27; });</code></pre>
+<p>כש-<code>selected</code> משתנה, אנגולר מחשב מחדש אוטומטית את הכלל, והשדה מתחלף בלי שנעשה דבר נוסף.</p>
+<h2>השוואה בין שלוש שיטות הטפסים</h2>
+<table><thead><tr><th></th><th>Template-driven</th><th>Reactive</th><th>Signal Forms</th></tr></thead><tbody><tr><td>איפה יושבים הנתונים</td><td>משתנה רגיל בקוד</td><td>בתוך FormGroup ו-FormControl</td><td>אובייקט רגיל בתוך signal</td></tr><tr><td>איך מחברים שדה</td><td><code>[(ngModel)]</code></td><td><code>formControlName</code></td><td><code>[formField]</code></td></tr><tr><td>איפה כותבים את הכללים</td><td>ב-HTML, על כל שדה</td><td>בקוד, ביצירת השדות</td><td>בקוד, במקום אחד בתוך form</td></tr><tr><td>הסתרה וחובה לפי תנאי</td><td>מאוד מסורבל</td><td>דורש קוד נוסף</td><td>פשוט, בעזרת <code>when</code></td></tr><tr><td>מצב השדה (תקין או לא)</td><td>במשתנים של ngModel</td><td><code>control.invalid</code></td><td><code>field().invalid()</code> (signal)</td></tr></tbody></table>
+<p>שתי הדרכים הראשונות ממשיכות לעבוד באנגולר, ואין צורך להחליף אותן בפרויקט קיים. בפרויקט חדש אפשר להתחיל ישר עם Signal Forms.</p>
+<h2>טעויות נפוצות ושאלות לבדיקה</h2>
+<p><b>טעויות נפוצות:</b></p>
+<ul class="plain">
+<li>שכחו את הסוגריים. נכון הוא <code>emailForm.title().invalid()</code>, ולא <code>emailForm.title.invalid</code>.</li>
+<li>שכחו להוסיף <code>FormField</code> ל-<code>imports</code> של הקומפוננטה. בלי זה <code>[formField]</code> לא עובד.</li>
+<li><code>hidden</code> לבדו לא מסתיר את התיבה. צריך לעטוף אותה ב-<code>@if (!emailForm.bigText().hidden())</code>.</li>
+<li>שדה מוסתר שמולא שומר את הערך במודל. זה בדיוק מה שקורה בהדגמה: אם מחליפים עיצוב, הערך הקודם נשאר.</li>
+<li>הכללים של שדה חובה נכתבים בקוד בלבד, וב-HTML רק מציגים את ההודעה.</li>
+</ul>
+<p><b>שאלות לבדיקה:</b></p>
+<ol>
+<li>מה ההבדל בין <code>signal</code> של אובייקט לבין <code>form</code> שעוטף אותו?</li>
+<li>איך גורמים לשדה להיות חובה רק בחלק מהעיצובים?</li>
+<li>מה ההבדל בין <code>emailForm.title</code> לבין <code>emailForm.title()</code>?</li>
+<li>מה יקרה לשדה המוסתר במייל הסופי, אם הוקלד בו טקסט לפני כן?</li>
+</ol>
+</main>
+<script>
+const KEY = 'tasks-' + document.title;
+const boxes = [...document.querySelectorAll('li.task input[type=checkbox]')];
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+function refresh() {
+  const done = boxes.filter(b => b.checked).length;
+  const p = document.getElementById('progress');
+  if (p) {
+    p.textContent = 'הושלמו ' + done + ' מתוך ' + boxes.length;
+    document.querySelector('#bar span').style.width = (boxes.length ? done / boxes.length * 100 : 0) + '%';
+  }
+}
+boxes.forEach(b => {
+  const id = b.dataset.id;
+  if (saved[id]) { b.checked = true; b.closest('li.task').classList.add('done'); }
+  b.addEventListener('change', () => {
+    b.closest('li.task').classList.toggle('done', b.checked);
+    saved[id] = b.checked;
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    refresh();
+  });
+});
+refresh();
+</script>
+</body>
+</html>

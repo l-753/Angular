@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>פרויקט טפסים: המשחק שלי</title>
+<style>
+  :root { --main: #6c4cc4; --soft: #f3effd; --text: #2b2540; --line: #e4dcf7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #faf9fd; color: var(--text); line-height: 1.7; }
+  header { background: linear-gradient(135deg, #6c4cc4, #d0629a); color: white; text-align: center; padding: 44px 16px; }
+  header h1 { margin: 0 0 8px; font-size: 2.2rem; }
+  header p { margin: 0; font-size: 1.1rem; }
+  main { max-width: 920px; margin: 0 auto; padding: 0 16px 48px; }
+  section { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; margin-top: 22px; }
+  h2 { margin: 0 0 14px; color: var(--main); font-size: 1.35rem; }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .form { border: 2px solid var(--line); border-radius: 14px; padding: 16px; }
+  .form h3 { margin: 0; font-size: 1.15rem; direction: ltr; text-align: right; }
+  .form ul { padding-inline-start: 20px; margin: 10px 0 0; }
+  .form.optional { border-style: dashed; }
+  .badge { display: inline-block; border-radius: 20px; padding: 0 12px; font-size: 0.85rem; background: var(--main); color: white; margin: 4px 0; }
+  .optional .badge { background: #fff1c2; color: #6b5200; }
+  .role { color: #6d6686; font-size: 0.95rem; }
+  code { direction: ltr; unicode-bidi: isolate; background: var(--soft); border-radius: 6px; padding: 1px 6px; font-family: Consolas, monospace; font-size: 0.9em; }
+  .note { background: var(--soft); border-radius: 12px; padding: 12px 16px; margin: 14px 0 0; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  th, td { text-align: right; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); color: var(--main); }
+  .steps li { margin-bottom: 6px; }
+  .check { list-style: none; padding: 0; margin: 0; }
+  .check li::before { content: "✓"; color: var(--main); font-weight: bold; margin-inline-end: 8px; }
+  a { color: var(--main); }
+  @media print { header { background: none; color: var(--text); padding: 10px; } section { break-inside: avoid; } body { background: white; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>פרויקט טפסים: המשחק שלי</h1>
+  <p>בנו משחק או אתר אינטראקטיבי בנושא לבחירתכן. הטפסים הם חלק מהמשחק עצמו, ולא טופס צדדי.</p>
+</header>
+
+<main>
+  <section>
+    <h2>הטפסים</h2>
+    <div class="forms">
+      <div class="form">
+        <h3>Template Driven</h3>
+        <span class="badge">חובה</span>
+        <div class="role">לדוגמה: פתיחה והגדרות</div>
+        <ul>
+          <li>לפחות 4 שדות</li>
+          <li>לפחות 3 סוגי שדות שונים</li>
+          <li><code>required</code> ועוד 2 בדיקות</li>
+          <li><code>ngModel</code> ו-<code>ngForm</code></li>
+        </ul>
+      </div>
+      <div class="form">
+        <h3>Reactive</h3>
+        <span class="badge">חובה</span>
+        <div class="role">לדוגמה: לב המשחק</div>
+        <ul>
+          <li>לפחות 5 שדות</li>
+          <li>לפחות 4 סוגי שדות שונים</li>
+          <li>ולידטור מותאם אישית</li>
+          <li>בדיקה שמשווה בין שני שדות</li>
+          <li><code>FormGroup</code>, <code>FormArray</code> ו-<code>reset</code></li>
+        </ul>
+      </div>
+      <div class="form optional">
+        <h3>Signal Forms</h3>
+        <span class="badge">רשות, בונוס</span>
+        <div class="role">לדוגמה: שמירה בסוף או הוספת תוכן</div>
+        <ul>
+          <li>לפחות 3 שדות</li>
+          <li>לפחות 2 סוגי שדות שונים</li>
+          <li>בדיקה מותאמת אחת עם <code>validate</code></li>
+          <li><code>form</code> ו-<code>formField</code></li>
+        </ul>
+        <p><a href="signal-forms-explanation.html">להסבר על Signal Forms</a></p>
+      </div>
+    </div>
+    <p class="note"><strong>בכל טופס:</strong> הודעת שגיאה ליד כל שדה שיש לו בדיקה, רק אחרי שנגעו בו, וכפתור שליחה שאינו פעיל כשהטופס לא תקין.</p>
+    <p class="note"><strong>סוגי שדות לדוגמה:</strong> <code>text</code> <code>number</code> <code>email</code> <code>tel</code> <code>date</code> <code>color</code> <code>range</code> <code>textarea</code> <code>select</code> <code>radio</code> <code>checkbox</code></p>
+  </section>
+
+  <section>
+    <h2>דרישות כלליות</h2>
+    <ul class="check">
+      <li>Angular 22, עם <code>signal</code> ו-<code>computed</code></li>
+      <li>לפחות 3 קומפוננטות, עם <code>input</code> ו-<code>output</code></li>
+      <li>Service אחד לפחות</li>
+      <li>שמירה ב-<code>localStorage</code>, כך שהנתונים נשארים אחרי רענון</li>
+      <li>מטרה ברורה למשחק: ניקוד, טיימר או שלבים</li>
+      <li>עיצוב מושקע שמתאים לנושא</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>שלבי עבודה</h2>
+    <ol class="steps">
+      <li>טופס אחד עובד.</li>
+      <li>כל טפסי החובה עובדים.</li>
+      <li>עיצוב וליטוש.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>רעיונות להשראה</h2>
+    <div class="table">
+      <table>
+        <tr><th>הרעיון</th><th>מה עושים</th><th>איפה הטופס המרכזי</th></tr>
+        <tr><td>הכספת</td><td>פותחות מנעולים לפי חוקים</td><td>כל חוק הוא ולידטור</td></tr>
+        <tr><td>משלוחי מנות בלחץ</td><td>אורזות משלוח לפי בקשה ותקציב</td><td>פריטים ב-<code>FormArray</code></td></tr>
+        <tr><td>מאפיית חלות</td><td>מכינות הזמנות לשבת</td><td>כמויות, תוספות וצורת קליעה</td></tr>
+        <tr><td>עורכות שולחן שבת</td><td>בוחרות מפה, כלים וסידור</td><td>התאמה בין מספר הסועדים לכלים</td></tr>
+        <tr><td>המכולת השכונתית</td><td>קונות לפי רשימה בתוך התקציב</td><td>סל קניות עם חישוב סכום</td></tr>
+        <tr><td>אריזה למחנה</td><td>ממלאות מזוודה בלי לעבור את המשקל</td><td>בדיקת משקל כולל</td></tr>
+        <tr><td>ניהול גמ"ח</td><td>משאילות ומקבלות ציוד</td><td>בדיקת תאריכים ומלאי</td></tr>
+        <tr><td>ספרנית ליום אחד</td><td>משאילות ומחזירות ספרים</td><td>מגבלת ספרים לכל קוראת</td></tr>
+        <tr><td>סניף הדואר</td><td>ממיינות חבילות לפי כתובת ומשקל</td><td>מיקוד, טלפון ומחיר משלוח</td></tr>
+        <tr><td>חנות פרחים לשבת</td><td>מרכיבות זר לפי הזמנה</td><td>סוגים, כמויות וכרטיס ברכה</td></tr>
+        <tr><td>חדר בריחה</td><td>כל חדר הוא חידה</td><td>כל טופס פותח את הדלת הבאה</td></tr>
+        <tr><td>סדנת תכשיטים</td><td>מעצבות שרשרת לפי הזמנה</td><td>חרוזים ב-<code>FormArray</code> ובדיקת אורך</td></tr>
+        <tr><td>תכנון טיול שנתי</td><td>בונות מסלול בתקציב ובזמן נתון</td><td>תחנות עם בדיקת שעות ועלות</td></tr>
+      </table>
+    </div>
+    <p class="note">אפשר לבחור מהרשימה או להציע רעיון אחר.</p>
+  </section>
+</main>
+</body>
+</html>

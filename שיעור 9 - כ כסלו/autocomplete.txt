@@ -1,0 +1,46 @@
+<form [formGroup]="form">
+  <input
+    type="text"
+    list="cities"
+    formControlName="city"
+    placeholder="בחר עיר">
+</form>
+
+<datalist id="cities">
+  @for (city of cities; track city) {
+    <option [value]="city"></option>
+  }
+</datalist>
+
+
+
+
+import { Component } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+
+@Component({
+  imports: [ReactiveFormsModule],
+  templateUrl: './app.html'
+})
+export class AppComponent {
+  cities = ['תל אביב', 'חיפה', 'ירושלים'];
+
+  form = new FormGroup({
+    city: new FormControl('')
+  });
+}
+
+
+
+
+console.log(this.form.controls.city.value);
+
+
+
+<input type="text" list="cities">
+
+<datalist id="cities">
+  <option value="תל אביב"></option>
+  <option value="חיפה"></option>
+  <option value="ירושלים"></option>
+</datalist>
